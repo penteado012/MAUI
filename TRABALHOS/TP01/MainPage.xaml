@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TP01.MainPage"
+             BackgroundColor="Black">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" 
+                             Padding="30" 
+                             VerticalOptions="Center" 
+                             HorizontalOptions="Center"
+                             WidthRequest="300">
+
+            <Label Text="Aplicação Teste"
+                   TextColor="White"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20" />
+
+            <!-- Campo ID -->
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Label Text="ID:" 
+                       TextColor="White" 
+                       FontSize="20" 
+                       WidthRequest="60" 
+                       VerticalOptions="Center" />
+                <Entry x:Name="TxtId" 
+                       WidthRequest="180" 
+                       BackgroundColor="Black" 
+                       TextColor="White" />
+            </HorizontalStackLayout>
+
+            <!-- Campo Pass -->
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Label Text="Pass:" 
+                       TextColor="White" 
+                       FontSize="20" 
+                       WidthRequest="60" 
+                       VerticalOptions="Center" />
+                <Entry x:Name="TxtPass" 
+                       IsPassword="True" 
+                       WidthRequest="180" 
+                       BackgroundColor="Black" 
+                       TextColor="White"  />
+            </HorizontalStackLayout>
+
+            <!-- Botões -->
+            <Button Text="OK" 
+                    Clicked="OnOkClicked" 
+                    BackgroundColor="LightGray" 
+                    TextColor="DarkRed" 
+                    FontAttributes="Bold" 
+                    Margin="0,20,0,0" />
+
+            <Button Text="Limpar" 
+                    Clicked="OnLimparClicked" 
+                    BackgroundColor="LightGray" 
+                    TextColor="DarkRed" 
+                    FontAttributes="Bold" />
+
+            <Button Text="Créditos" 
+                    Clicked="OnCreditosClicked" 
+                    BackgroundColor="LightGray" 
+                    TextColor="DarkRed" 
+                    FontAttributes="Bold" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
