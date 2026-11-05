@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AppRastreamentoLogistico.ViewModels"
+             x:Class="AppRastreamentoLogistico.MainPage"
+             Title="Início">
+
+    <!-- Conectando a View com a ViewModel -->
+    <ContentPage.BindingContext>
+        <viewmodels:RastreamentoViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+        <Label Text="Rastreio Rápido"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="Insira o código de rastreamento do seu pacote:"
+               FontSize="16"
+               HorizontalOptions="Center" />
+
+        <!-- Campo onde o usuário digita o código (conectado ao CodigoBusca) -->
+        <Entry Placeholder="Ex: CB3031501BR"
+               Text="{Binding CodigoBusca}"
+               ClearButtonVisibility="WhileEditing"
+               HorizontalTextAlignment="Center"/>
+
+        <!-- Botão que executa o comando na ViewModel e depois navega -->
+        <Button Text="Buscar Pacote"
+                Command="{Binding BuscarPacoteCommand}"
+                Clicked="OnBuscarPacoteClicked"
+                CornerRadius="8"
+                FontAttributes="Bold"/>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppRastreamentoLogistico.ResultadoPage"
+             Title="Status do Pacote">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Detalhes do Rastreamento" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <!-- Informações do Pacote -->
+            <Frame CornerRadius="10" BackgroundColor="#f0f0f0" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding PacoteEncontrado.IdRastreamento, StringFormat='Código: {0}'}" FontAttributes="Bold" />
+                    <Label Text="{Binding PacoteEncontrado.Status, StringFormat='Status: {0}'}" TextColor="DarkOrange" FontAttributes="Bold" />
+                    <Label Text="{Binding PacoteEncontrado.LocalizacaoAtual, StringFormat='Localização Atual: {0}'}" />
+                    <Label Text="{Binding PacoteEncontrado.DataEnvio, StringFormat='Data de Envio: {0:dd/MM/yyyy}'}" />
+                    <Label Text="{Binding PacoteEncontrado.DataPrevistaEntrega, StringFormat='Previsão de Entrega: {0:dd/MM/yyyy}'}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Histórico de Eventos" FontSize="18" FontAttributes="Bold" Margin="0,10,0,0" />
+
+            <!-- Lista de Histórico -->
+            <CollectionView ItemsSource="{Binding PacoteEncontrado.HistoricoEventos}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame CornerRadius="8" Margin="0,5" Padding="10" BackgroundColor="#fafafa">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding DataHora, StringFormat='{0:dd/MM/yyyy HH:mm}'}" FontSize="12" TextColor="Gray" />
+                                <Label Text="{Binding Descricao}" FontAttributes="Bold" />
+                                <Label Text="{Binding Localizacao}" FontSize="14" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
