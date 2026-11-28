@@ -3,6 +3,8 @@ using PROVA2.Models;
 
 namespace PROVA2.Data;
 
+//Matheus Penteado de Barros Pantojo - CB3031501
+
 public class LivroDatabase
 {
     private readonly SQLiteAsyncConnection _database;
