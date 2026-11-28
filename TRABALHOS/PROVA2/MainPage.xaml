@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--Matheus Penteado de Barros Pantojo CB3031501-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PROVA2.Models"
+             x:Class="PROVA2.MainPage"
+             Title="Cadastro de Livros - CBTPRDM">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <ScrollView Grid.Row="0" MaximumHeightRequest="360">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Cadastro de Livros" FontSize="22" FontAttributes="Bold" />
+
+                <Entry x:Name="NomeLivroEntry" Placeholder="Nome do Livro" />
+                <Entry x:Name="NomeAutorEntry" Placeholder="Nome do Autor" />
+                <Entry x:Name="EmailAutorEntry" Placeholder="E-mail do Autor" Keyboard="Email" />
+                <Entry x:Name="IsbnEntry" Placeholder="ISBN" Keyboard="Numeric" />
+
+                <HorizontalStackLayout Spacing="10">
+                    <Button x:Name="SalvarBtn" Text="Guardar Livro" Clicked="OnSalvarClicked" HorizontalOptions="FillAndExpand" />
+                    <Button Text="Limpar" Clicked="OnLimparClicked" BackgroundColor="#6c757d" TextColor="White" />
+                </HorizontalStackLayout>
+
+                <Frame Padding="10" CornerRadius="8" BackgroundColor="#eef5ff">
+                    <VerticalStackLayout Spacing="6">
+                        <Button Text="Obter Localização Atual" Clicked="OnLocalizacaoClicked" />
+                        <Label x:Name="LocalizacaoLabel" Text="Localização: não obtida" FontSize="13" />
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <CollectionView Grid.Row="1" x:Name="LivrosCollectionView" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Livro">
+                    <Frame Margin="0,4" Padding="12" CornerRadius="8" BorderColor="#d0d7de">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="{Binding NomeLivro}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding NomeAutor, StringFormat='Autor: {0}'}" FontSize="13" />
+                                <Label Text="{Binding EmailAutor, StringFormat='E-mail: {0}'}" FontSize="12" />
+                                <Label Text="{Binding Isbn, StringFormat='ISBN: {0}'}" FontSize="12" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="Editar"
+                                    Clicked="OnEditarClicked"
+                                    CommandParameter="{Binding .}"
+                                    VerticalOptions="Center" />
+
+                            <Button Grid.Column="2"
+                                    Text="Excluir"
+                                    Clicked="OnExcluirClicked"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#c92a2a"
+                                    TextColor="White"
+                                    VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="2"
+               Text="Matheus Penteado de Barros Pantojo CB3031501"
+               HorizontalOptions="Center"
+               FontSize="12"
+               TextColor="#555555" />
+    </Grid>
+</ContentPage>
